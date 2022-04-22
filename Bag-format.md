@@ -28,7 +28,7 @@ timestamp,omega_x,omega_y,omega_z,alpha_x,alpha_y,alpha_z
 
 To create the ROS bag run the following command:
 
-> kalibr_bagcreater --folder dataset-dir --output-bag awsome.bag
+> kalibr_bagcreater --folder dataset-dir/. --output-bag awsome.bag
 
 In the example above the data would be written to the following topics:
 
