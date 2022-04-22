@@ -50,13 +50,13 @@ The parameters `gyroscope_random_walk` and `accelerometer_random_walk` in the [Y
 
 This process can be simulated in discrete-time as follows:
 
-<img src="https://latex.codecogs.com/svg.latex?{b_d[k]=b_d[k-1]+%5Csigma_b_g_dw[k]}">
+<img src="https://latex.codecogs.com/svg.image?b_d[k]=b_d[k-1]&plus;\sigma_{bgd}&space;w[k]" title="b_d[k]=b_d[k-1]+\sigma_{bgd} w[k]" />
 
 with
 
 <img src="https://latex.codecogs.com/svg.latex?{w[k]%5Csim%5Cmathcal%7BN%7D(0,1)}">
 
-<img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_g_d=%5Csigma_b_g%5Csqrt%7B%5CDelta%20t%7D}">.
+<img src="https://latex.codecogs.com/svg.image?\sigma_{bgd}=\sigma_b_g\sqrt{\Delta&space;t}" title="\sigma_{bgd}=\sigma_b_g\sqrt{\Delta t}" />.
 
 This corresponds to the implementation in Kalibr.
 
