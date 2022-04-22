@@ -1,4 +1,8 @@
+
+
 ### CDE-packages
+
+**This is outdated, please build from source or use the docker**
 
 |  | Version | Last updated |
 |:--|:--|:--|
