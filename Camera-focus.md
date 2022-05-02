@@ -4,6 +4,10 @@ The tool can be launched with:
 > kalibr_camera_focus --topic [IMAGE_TOPIC]
 
 
+![Screenshot from 2022-05-02 19-55-40](https://user-images.githubusercontent.com/2222562/166344204-ef38785f-1525-42d1-b8d9-dac61e340a7a.png)
+
+
+
 ## References
 Please cite the appropriate papers when using this toolbox or parts of it in an academic publication.
 
