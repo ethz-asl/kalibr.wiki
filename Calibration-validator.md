@@ -5,5 +5,6 @@ The tool must be provided with a camera-system calibration file and a configurat
 Usage:
 > kalibr_camera_validator --cam camchain.yaml --target target.yaml
 
-![Screenshot from 2022-05-02 20-08-32](https://user-images.githubusercontent.com/2222562/166345168-362ba2c4-3f30-4b1a-8f8c-a49087fe0245.png)
+![mono](https://user-images.githubusercontent.com/2222562/166345168-362ba2c4-3f30-4b1a-8f8c-a49087fe0245.png)
+![stereo](https://user-images.githubusercontent.com/2222562/166346133-c1b3e678-e660-490c-addf-2740661ab6ca.png)
 
