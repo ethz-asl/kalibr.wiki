@@ -21,11 +21,11 @@ The _intrinsics vector_ contains all parameters for the model:
 ### Distortion models
 Kalibr supports the following distortion models:
 
-* **radial-tangential (radtan)** <br>
+* **radial-tangential (radtan)**[<sup>*</sup>](https://docs.opencv.org/3.4/da/d54/group__imgproc__transform.html#ga7dfb72c9cf9780a347fbe3d1c47e5d5a) <br>
     (_distortion_coeffs_: [k1 k2 r1 r2])
-* **equidistant (equi)**<br>
+* **equidistant (equi)**[<sup>**</sup>](https://docs.opencv.org/3.4/db/d58/group__calib3d__fisheye.html#details)<br>
     (_distortion_coeffs_: [k1 k2 k3 k4])
-* **fov (fov)**<br>
+* **fov (fov)**[<sup>5</sup>](../wiki/supported-models#references)<br>
     (_distortion_coeffs_: [w])
 * **none (none)**<br>
     (_distortion_coeffs_: [])
@@ -40,3 +40,5 @@ Please cite the appropriate papers when using this toolbox or parts of it in an 
 3. Usenko, Vladyslav, Nikolaus Demmel, and Daniel Cremers. "The double sphere camera model." 2018 International Conference on 3D Vision (3DV). IEEE, 2018.
 
 4. Khomutenko, Bogdan, Gaëtan Garcia, and Philippe Martinet. "An enhanced unified camera model." IEEE Robotics and Automation Letters 1.1 (2015): 137-144.
+
+5. Devernay, Frederic, and Olivier Faugeras. "Straight lines have to be straight." Machine vision and applications 13.1 (2001): 14-24.
