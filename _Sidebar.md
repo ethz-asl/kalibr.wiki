@@ -2,7 +2,7 @@
 [Downloads](downloads)<br>
 [Installation](installation)<br>
 
-Tools
+Toolbox Tools
 ---
 [Multiple camera calibration](multiple-camera-calibration)<br>
 [Camera-IMU calibration](camera-imu-calibration)<br>
@@ -13,18 +13,19 @@ Tools
 [Camera focus](camera-focus)<br>
 [Calibration validator](calibration-validator)<br>
 
+
+Formats<br>
 ---
 [Supported camera models](supported-models)<br>
 [Calibration targets](calibration-targets)<br>
 [Bag format](bag-format)<br>
 [YAML formats](yaml-formats)<br>
-
----
-[Example: calibrating a visual-inertial sensor](calibrating-the-vi-sensor)<br>
-
-Additional Resources<br>
----
 [IMU Noise Model](IMU-Noise-Model)<br>
+
+Tutorials<br>
+---
+[Example: Calibrating a VI-Sensor](calibrating-the-vi-sensor)<br>
+
 
 Experimental
 ---
