@@ -12,12 +12,12 @@ The camera system is fixed and the calibration target is moved in front of the c
 The calibration can be run using:
 ```
 rosrun kalibr kalibr_calibrate_rs_cameras 
---bag [filename.bag] \
---model [MODEL_0 ... MODEL_N] \
---target [target.yaml] \
---topic  [TOPIC_0 ... TOPIC_N]  \
---inverse-feature-variance 1 \
---frame-rate [FRAMERATE]
+    --bag [filename.bag] \
+    --model [MODEL_0 ... MODEL_N] \
+    --target [target.yaml] \
+    --topic  [TOPIC_0 ... TOPIC_N]  \
+    --inverse-feature-variance 1 \
+    --frame-rate [FRAMERATE]
 ```
 
 Available rolling shutter camera models:
@@ -27,8 +27,9 @@ Available rolling shutter camera models:
 
 Sample command: 
 ```
-rosrun kalibr kalibr_calibrate_rs_cameras --bag MYROSBAG.bag --model pinhole-radtan-rs --target aprilgrid.yaml \\
---topic /cam0/image_raw --feature-variance 1 --frame-rate 30
+rosrun kalibr kalibr_calibrate_rs_cameras \
+    --bag MYROSBAG.bag --model pinhole-radtan-rs --target aprilgrid.yaml \
+    --topic /cam0/image_raw --inverse-feature-variance 1 --frame-rate 30
 ```
 
 ### 3) The output
