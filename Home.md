@@ -3,16 +3,15 @@
 ## Introduction
 Kalibr is a toolbox that solves the following calibration problems:
 
-1. **Multiple camera calibration**: 
-    intrinsic and extrinsic calibration of a camera-systems with non-globally shared overlapping fields of view
-1. **Camera-IMU calibration**:
-    spatial and temporal calibration of an IMU w.r.t a camera-system. In an [extended version](https://github.com/ethz-asl/kalibr/tree/feature/extended-kalibr), spatial and temporal[<sup>1</sup>](../wiki/Multi-IMU-and-IMU-intrinsic-calibration#temporal) calibration of a camera system w.r.t. multiple IMUs as well as IMU intrinsic calibration is supported.
-1. **Rolling Shutter Camera calibration**: full intrinsic calibration (projection, distortion and shutter parameters) of rolling shutter cameras
+1. **Multi-Camera Calibration**: Intrinsic and extrinsic calibration of a camera-systems with non-globally shared overlapping fields of view 
+1. **Visual-Inertial Calibration (CAM-IMU)**: Spatial and temporal calibration of an IMU w.r.t a camera-system along with IMU intrinsic parameters
+1. **Multi-Inertial Calibration (IMU-IMU)**: Spatial and temporal calibration of an IMU w.r.t a base visual-inertial sensing pair along with IMU intrinsic parameters.
+1. **Rolling Shutter Camera Calibration**: Full intrinsic calibration (projection, distortion and shutter parameters) of rolling shutter cameras.
  
 To make the calibration task more convenient and reproducible the following tools are available:
 
-1. **camera focus**: tool to set the camera focus in a reproducible way
-1. **calibration validator**: validation tool that computes the reprojection error statistics of the calibrated camera-system on live ROS image streams
+1. **Camera Gocus**: tool to set the camera focus in a reproducible way
+1. **Calibration Validator**: validation tool that computes the reprojection error statistics of the calibrated camera-system on live ROS image streams
 
 **For questions or comments, please open an issue on Github.**
 
