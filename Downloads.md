@@ -1,7 +1,7 @@
 
 ## Sample datasets
 
-| Name | Configs | Description |   
+| Bag File | Configs | Description |   
 |:-:|:-:|:--|
 | [Multi-CAM](https://drive.google.com/file/d/1rRRSoaCUQC8Jz4vCgNhmtzn3f3urqb9e/view?usp=sharing) | [april_6x6.yaml](https://drive.google.com/file/d/10zw3LvCDvXYyTQje4Gt4vzJMMYOuGsma/view?usp=sharing) | Sample calibration bag from the EuRoC MAV dataset and configurations for the multiple-camera calibrator |
 | [IMU-CAM](https://drive.google.com/file/d/0B0T1sizOvRsUcGpTWUNTRC14RzA/edit?usp=sharing) | [imu_adis16448.yaml](https://drive.google.com/file/d/1Q4GKJGzE5A3n3FaOaP2GPLIP7B4mrnn6/view?usp=sharing)<br/>[cam_april-camchain.yaml](https://drive.google.com/file/d/1b69v4UHVHmiNiU8J8T0oKZmle8eYSYVv/view?usp=sharing) | Sample calibration bag from the EuRoC MAV dataset and configurations for the imu-camera calibrator |
