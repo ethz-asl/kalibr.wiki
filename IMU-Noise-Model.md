@@ -73,6 +73,7 @@ In Kalibr, the sensor errors are modelled for each sensor axis independently. Un
 The bias variations ("random walks") are also modelled independently on each sensor axis. Table 1 summarizes all the parameters, and links them to the entries that you can specify in the [YAML file](yaml-formats). The units of the "sigmas" can also be found in [3].
 
 Table 1: Summary of the IMU noise model parameters as they can be specified in the [IMU configuration YAML file](yaml-formats) of Kalibr.
+A discussion of these units can be found [in this thread](https://github.com/ethz-asl/kalibr/issues/354#issuecomment-979934812) for those interested.
 
 Parameter | YAML element | Symbol | Units
 --- | --- | --- | ---
