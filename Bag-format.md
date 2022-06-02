@@ -1,5 +1,9 @@
 All applications in Kalibr use ROS bags as a source for the image and IMU data.
 
+### How to use ROS2 bag file format?
+Kalibr requires ROS1 bags, thus you need to convert your bags.
+You can follow the [ROS2 Calibration Using Kalibr](ROS2-Calibration-Using-Kalibr) guide or convert through the static files using the below bagcreater.
+
 ### How to use image files and IMU data as CSV files?
 A bagcreater script is provided to use image files and/or IMU data for the calibration
 
