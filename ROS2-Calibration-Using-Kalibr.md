@@ -7,9 +7,11 @@ Kalibr requires ROS1 to run. If you are on a ROS2 system and do not want to corr
 
 
 First convert the ROS2 folder (contains the database and metadata file) into the ROS1 bag file.
+If you recorded other non-image IMU topics (or non-standard message types) use `--exclude-topic` to not convert them.
+See the [official documentation](https://ternaris.gitlab.io/rosbags/topics/convert.html) for what limitations there are.
 ```
-pip3 install rosbags>=0.9.11
-rosbags-convert <ros2_bag_folder> --dst calib_01.bag
+pip3 install rosbags>=0.9.12 # might need -U
+rosbags-convert <ros2_bag_folder> --dst calib_01.bag --exclude-topic <non_img_and_imu_topics>
 ```
 
 From here you can enter your docker (this assumes you have [clone and build](installation#using-the-docker-images) the docker already):
