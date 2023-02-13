@@ -78,13 +78,13 @@ Then due to different Python versions, you will need to install the following:
 ```
 # Ubuntu 16.04
 sudo apt-get install -y python2.7-dev python-pip python-scipy \
-    python-matplotlib ipython python-wxgtk3.0 python-tk python-igraph
+    python-matplotlib ipython python-wxgtk3.0 python-tk python-igraph python-pyx
 # Ubuntu 18.04
 sudo apt-get install -y python3-dev python-pip python-scipy \
-    python-matplotlib ipython python-wxgtk4.0 python-tk python-igraph
+    python-matplotlib ipython python-wxgtk4.0 python-tk python-igraph python-pyx
 # Ubuntu 20.04
 sudo apt-get install -y python3-dev python3-pip python3-scipy \
-    python3-matplotlib ipython3 python3-wxgtk4.0 python3-tk python3-igraph
+    python3-matplotlib ipython3 python3-wxgtk4.0 python3-tk python3-igraph python3-pyx
 ```
 
 3. Create a catkin workspace and clone the project<br>
