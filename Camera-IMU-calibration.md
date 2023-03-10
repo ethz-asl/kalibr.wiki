@@ -48,7 +48,7 @@ The tool must be provided with the following input:
 * **--imu imu.yaml**<br>
     contains the IMU statistics and the IMU's topic (see [YAML formats](yaml-formats))<br>
 * **--target target.yaml**<br>
-    the calibration target configuration (see [Cailbration targets](#calibration-target))
+    the calibration target configuration (see [Calibration targets](#calibration-target))
 
 The calibration can be run using:
 ```
