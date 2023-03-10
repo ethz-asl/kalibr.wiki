@@ -51,10 +51,24 @@ The tool must be provided with the following input:
     the calibration target configuration (see [Cailbration targets](#calibration-target))
 
 The calibration can be run using:
-> kalibr_calibrate_imu_camera --bag [filename.bag] --cam [camchain.yaml] --imu [imu.yaml] --target [target.yaml]
+```
+kalibr_calibrate_imu_camera --bag [filename.bag] --cam [camchain.yaml] --imu [imu.yaml] --target [target.yaml]
+```
 
-The temporal calibration is turned on by default and can be disabled using the **--no-time-calibration** argument. More information about options is available using the help argument:<br\>
-> kalibr_calibrate_imu_camera --h
+The temporal calibration is turned on by default and can be disabled using the **--no-time-calibration** argument. More information about options is available using the help argument:
+```
+kalibr_calibrate_imu_camera --h
+```
+
+Example command of sample bag file ([download it here](../downloads)):
+```
+rosrun kalibr kalibr_calibrate_imu_camera \
+	--target april_6x6.yaml \
+	--imu imu_adis16448.yaml \
+	--imu-models calibrated \
+	--cam cam_april-camchain.yaml \
+	--bag imu_april.bag
+```
 
 ### 4) The output
 The calibration will produce the following output files:
@@ -63,13 +77,6 @@ The calibration will produce the following output files:
 * **results-imucam-%BAGNAME%.txt**: Result summary as a text file.
 * **camchain-imucam-%BAGNAME%.yaml**: Results in YAML format. This file is based on the input _camchain.yaml_ with added transformations (and optionally time shifts) for all cameras with respect to the IMU. Please check the format on the [YAML formats](yaml-formats) page.
 
-## An example using a sample dataset
-Download the dataset from the [Downloads](downloads) page and extract it. The archive will contain the bag, calibration target and IMU configuration file.
-
-The calibration can be started with:
-> kalibr_calibrate_imu_camera --target april_6x6.yaml --cam camchain.yaml --imu imu_adis16448.yaml --bag dynamic.bag --bag-from-to 5 45
-
-**NOTE:** Because there are shocks in the dataset (sensor pick-up/lay-down), only the data between 5 to 45 s is used.
 
 ## References
 Please cite the appropriate papers when using this toolbox or parts of it in an academic publication.
