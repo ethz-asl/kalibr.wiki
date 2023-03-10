@@ -31,15 +31,19 @@ This option is only in effect in conjunction with the option **--time-calibratio
 * **--perform-synchronization**<br>
 The most common failure mode of _kalibr_ appears to be incorrect timestamps provided by the user. The framework exclusively employs header timestamps and normally does not apply any corrections in order to preserve the original timing of your system. This option enables the use of the timestamp correction algorithm proposed by [Zhang et al.](#zhang) to correct for jitter and skew in the device clocks of the attached sensors. Please note that this option will **alter your timing**. It will hence void the significance of the estimated temporal offsets for your system and is solely recommended for assessing potential improvements through more adequate system design.
 
+The calibration can be run using:
+```
+kalibr_calibrate_imu_camera --bag [filename.bag] --cam [camchain.yaml] --imu [imu0.yaml ... imuN.yaml] --imu-models [MODEL0 ... MODELN] --target [target.yaml]
+```
 
 Example command of sample bag file ([download it here](../downloads)):
 ```
- rosrun kalibr kalibr_calibrate_imu_camera \
- 	--target april_6x6_80x80cm.yaml \
- 	--imu imu_adis16448.yaml imu_mtig710.yaml imu_mti100.yaml \
- 	--imu-models scale-misalignment scale-misalignment scale-misalignment \
- 	--cam camchain-static_02.yaml \
- 	--bag dynamic_fish_03.bag
+rosrun kalibr kalibr_calibrate_imu_camera \
+	--target april_6x6_80x80cm.yaml \
+	--imu imu_adis16448.yaml imu_mtig710.yaml imu_mti100.yaml \
+	--imu-models calibrated calibrated calibrated \
+	--cam camchain-static_02.yaml \
+	--bag dynamic_fish_03.bag
 ```
 
 ### 4) Calibration Output
