@@ -1,4 +1,5 @@
-The _rolling shutter calibration_ tool provides full intrinsic calibration (projection, distortion and shutter parameters) of rolling shutter cameras [1].
+The _rolling shutter calibration_ tool provides full intrinsic calibration (projection, distortion and shutter parameters) of rolling shutter cameras [1]. The codebase currently only supports a single camera, and *cannot* calibrate an IMU alongside it.
+
 
 ## How to use?
 
@@ -8,6 +9,15 @@ Create a ROS bag containing the raw image data either by directly recording a ro
 The camera system is fixed and the calibration target is moved in front of the cameras to obtain the calibration images. 
 
 ### 2) Running the calibration
+
+
+* **--model pinhole-equi-rs**<br>
+    he camera model to estimate. Currently supported models are `pinhole-radtan-rs`, `pinhole-equi-rs`, `omni-radtan-rs`<br>
+* **--inverse-feature-variance 1**<br>
+    Estimated inverse variance of the feature detector.<br>
+* **--frame-rate [FRAMERATE]**<br>
+    Approximate framerate of the camera.<br>
+
 
 The calibration can be run using:
 ```
@@ -20,16 +30,17 @@ rosrun kalibr kalibr_calibrate_rs_cameras
     --frame-rate [FRAMERATE]
 ```
 
-Available rolling shutter camera models:
-- `pinhole-radtan-rs`
-- `pinhole-equi-rs`
-- `omni-radtan-rs`
 
-Sample command: 
+Example command of sample bag file ([download it here](../downloads)):
 ```
 rosrun kalibr kalibr_calibrate_rs_cameras \
-    --bag MYROSBAG.bag --model pinhole-radtan-rs --target aprilgrid.yaml \
-    --topic /cam0/image_raw --inverse-feature-variance 1 --frame-rate 30
+	--model pinhole-radtan-rs \
+	--target april_6x6_80x80cm.yaml \
+	--topic /img_pub/camera/image/left \
+	--bag ELP_rs_stereo.bag \
+	--inverse-feature-variance 1 \
+	--max-iter 10 \
+	--frame-rate 30
 ```
 
 ### 3) The output
