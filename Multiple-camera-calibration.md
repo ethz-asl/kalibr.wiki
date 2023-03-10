@@ -4,6 +4,10 @@ The image data is provided as a [ROS](https://www.ros.org) bag containing the im
 
 Arbitrary combinations of projection and distortion models can be combined in one calibration run. Have a look at [Supported models](supported-models) page for a list of available models.
 
+
+![Sensor](https://raw.githubusercontent.com/wiki/ethz-asl/kalibr/images/sensor_dataset.png)
+
+
 ## How to use?
 
 ### 1) Collect images
@@ -29,12 +33,26 @@ The tool must be provided with the following input:
 Note that the order of the topics (--topics) and camera/distortion models (--models) must match and determine the internal camera numbering in the output.
 
 The calibration can be run using:
-> kalibr_calibrate_cameras --bag [filename.bag] --topics [TOPIC_0 ... TOPIC_N] --models [MODEL_0 ... MODEL_N] --target [target.yaml]
+```
+kalibr_calibrate_cameras --bag [filename.bag] --topics [TOPIC_0 ... TOPIC_N] --models [MODEL_0 ... MODEL_N] --target [target.yaml]
+```
 
 It can happen that the optimization diverges right after processing the first few images due to a bad initial guess on the focal lengths. In this case just try to restart the calibration as the initial guesses are based on a random pick of images.
 
-More information about options is available using the help argument:<br\>
-> kalibr_calibrate_cameras --h
+More information about options is available using the help argument:
+```
+kalibr_calibrate_cameras --h
+```
+
+Example command of sample bag file ([download it here](../downloads)):
+```
+rosrun kalibr kalibr_calibrate_cameras \
+ 	--target april_6x6.yaml \
+ 	--models pinhole-radtan pinhole-radtan \
+ 	--topics /cam0/image_raw /cam1/image_raw \
+ 	--bag cam_april.bag \
+ 	--bag-freq 10.0
+```
 
 ### 3) The output
 The calibration will produce the following output:
@@ -46,18 +64,6 @@ The calibration will produce the following output:
 ### 4) Optional live validation (ROS only)
 If your sensor is ROS-enabled you can use the validator tool to verify the calibration on live data. Please refer to the [Calibration validator](calibration-validator) page on how to do that.
 
-## An example run using a sample dataset
-Download the sample dataset from the [Downloads](downloads) page and extract it. The archive will contain the bag and the calibration target configuration file.
-
-![Sensor](https://raw.githubusercontent.com/wiki/ethz-asl/kalibr/images/sensor_dataset.png)
-
-The dataset was recorded with the sensor system shown in the picture above. It contains four cameras that should be calibrated using the following models:
-
-* **cam0, cam1:** pinhole projection / equidistant distortion
-* **cam2, cam3:** omni projection / radial-tangential distortion
-
-The calibration can be started with:
-> kalibr_calibrate_cameras --target april_6x6.yaml --bag static.bag --models pinhole-equi pinhole-equi omni-radtan omni-radtan --topics /cam0/image_raw /cam1/image_raw /cam2/image_raw /cam3/image_raw 
 
 ## References
 Please cite the appropriate papers when using this toolbox or parts of it in an academic publication.
