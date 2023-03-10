@@ -13,15 +13,6 @@ Applies analogously to [here](Camera-IMU-calibration#2-collect-images).
 ### 3) Running the calibration
 Please see [here](Camera-IMU-calibration#3-running-the-calibration) for the required options governing camera configuration as well as ROS-bag and target selection.
 
-Example command of sample bag file ([download it here](../downloads)):
-```
-rosrun kalibr kalibr_calibrate_imu_camera \
-    --bag dynamic_fish_03.bag \
-    --cam cam_april-camchain.yaml \
-    --imu imu_adis16448.yaml imu_mti100.yaml imu_mtig710.yaml \
-    --target april_6x6_80x80cm.yaml
-```
-
 Options specific to the extended framework are
 * **--imu IMU_YAMLS [IMU_YAMLS ...]**<br>
  This option now accepts a list of yaml files, one for each IMU comprised in the sensor suite. The first IMU will be the reference IMU (IMU0).
@@ -39,6 +30,17 @@ This option enables the estimation of camera chain extrinsics as part of the cam
 This option is only in effect in conjunction with the option **--time-calibration**. It allows for varying the time offsets padding, bounds within which the estimated camera-IMU temporal offset may vary during calibration without the framework raising an exception. Note that an initial guess for the temporal offset is obtained from correlating absolute angular velocities as perceived independently by camera and IMU. Hence, this padding should not reflect the estimated temporal offset but merely a guess for the bounds within which this offsets will vary during calibration. Increasing this value will carry a runtime penalty. Note that trouble finding an appropriate value likely hints to issues in the dataset.
 * **--perform-synchronization**<br>
 The most common failure mode of _kalibr_ appears to be incorrect timestamps provided by the user. The framework exclusively employs header timestamps and normally does not apply any corrections in order to preserve the original timing of your system. This option enables the use of the timestamp correction algorithm proposed by [Zhang et al.](#zhang) to correct for jitter and skew in the device clocks of the attached sensors. Please note that this option will **alter your timing**. It will hence void the significance of the estimated temporal offsets for your system and is solely recommended for assessing potential improvements through more adequate system design.
+
+
+Example command of sample bag file ([download it here](../downloads)):
+```
+ rosrun kalibr kalibr_calibrate_imu_camera \
+ 	--target april_6x6_80x80cm.yaml \
+ 	--imu imu_adis16448.yaml imu_mtig710.yaml imu_mti100.yaml \
+ 	--imu-models scale-misalignment scale-misalignment scale-misalignment \
+ 	--cam camchain-static_02.yaml \
+ 	--bag dynamic_fish_03.bag
+```
 
 ### 4) Calibration Output
 Again, much of the description [here](Camera-IMU-calibration#4-the-output) applies.
