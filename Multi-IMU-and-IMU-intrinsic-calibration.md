@@ -13,6 +13,15 @@ Applies analogously to [here](Camera-IMU-calibration#2-collect-images).
 ### 3) Running the calibration
 Please see [here](Camera-IMU-calibration#3-running-the-calibration) for the required options governing camera configuration as well as ROS-bag and target selection.
 
+Example command of sample bag file ([download it here](../downloads)):
+```
+rosrun kalibr kalibr_calibrate_imu_camera \
+    --bag dynamic_fish_03.bag \
+    --cam cam_april-camchain.yaml \
+    --imu imu_adis16448.yaml imu_mti100.yaml imu_mtig710.yaml \
+    --target april_6x6_80x80cm.yaml
+```
+
 Options specific to the extended framework are
 * **--imu IMU_YAMLS [IMU_YAMLS ...]**<br>
  This option now accepts a list of yaml files, one for each IMU comprised in the sensor suite. The first IMU will be the reference IMU (IMU0).
