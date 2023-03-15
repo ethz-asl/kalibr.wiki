@@ -61,6 +61,10 @@ The calibration will produce the following output:
 * **results-cam-%BAGNAME%.txt**: Result summary as a text file.
 * **camchain-%BAGNAME%.yaml**: Results in YAML format. This file can be used as an input for the camera-imu calibrator. Please check the format on the [YAML formats](yaml-formats) page.
 
+![image](https://user-images.githubusercontent.com/2222562/225161386-d05e5d5a-898e-4cca-b475-f66297fd9523.png)
+
+
+
 ### 4) Optional live validation (ROS only)
 If your sensor is ROS-enabled you can use the validator tool to verify the calibration on live data. Please refer to the [Calibration validator](calibration-validator) page on how to do that.
 
