@@ -149,7 +149,7 @@ From our experience, for lowest-cost sensors, increasing the noise model paramet
 http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=660628&isnumber=14457
 
 [2] "Indirect Kalman Filter for 3D Attitude Estimation", Nikolas Trawny and Stergios I. Roumeliotis, MARS Lab Tech. Report Nr. 2005-002, Rev. 57
-http://www-users.cs.umn.edu/~trawny/Publications/Quaternions_3D.pdf
+http://mars.cs.umn.edu/tr/reports/Trawny05b.pdf
 
 [3] "Sigma-Point Kalman Filtering for Integrated GPS and Inertial Navigation", John L. Crassidis, University at Buffalo
 http://www.acsu.buffalo.edu/~johnc/gpsins_gnc05.pdf
