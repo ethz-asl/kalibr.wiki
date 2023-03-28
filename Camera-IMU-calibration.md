@@ -60,7 +60,7 @@ The temporal calibration is turned on by default and can be disabled using the *
 kalibr_calibrate_imu_camera --h
 ```
 
-Example command of sample bag file ([download it here](../downloads)):
+Example command of sample bag file ([download it here](downloads)):
 ```
 rosrun kalibr kalibr_calibrate_imu_camera \
 	--target april_6x6.yaml \
