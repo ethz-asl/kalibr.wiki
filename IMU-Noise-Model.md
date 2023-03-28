@@ -101,20 +101,12 @@ Other manufacturers specify it directly as **rate noise density**, **acceleratio
 
 ### From the Allan standard deviation (AD)
 
-A useful open source tool for computing IMU parameters using Allan Deviation is available [here](https://github.com/ori-drs/allan_variance_ros). There are a few open source packages, [this](https://github.com/ori-drs/allan_variance_ros) one seems to be actively maintained.
-
-- https://github.com/ori-drs/allan_variance_ros
-- https://github.com/gaowenliang/imu_utils
-- https://github.com/rpng/kalibr_allan
-- https://github.com/AlbertoJaenal/imu_still_calibration
-- https://github.com/Kyle-ak/imu_tk
-- https://github.com/GAVLab/allan_variance
-
 While many (parametric and non-parametric) methods have been proposed to (automatically) determine the noise model parameters from samples, deriving the parameters from an Allan standard deviation plot is probably the most common and standardized procedure. [1] derives the AD for different random processes, including "white noise" (slope -1/2 in a log-log AD plot) and "random walk" (slope +1/2 in a log-log AD plot) that are used in Kalibr. The noise model parameters can be determined directly from the Allan standard deviation.
 
 <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_g}"> and <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_a}"> correspond to the values at <img src="https://latex.codecogs.com/svg.latex?{AD(%5Ctau=1s)}"> (point (1) in the figure below). This is only true since the noise power in most inertial sensors is dominated by "white noise" at a frequency of approximately 1Hz.
 
 <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_g}"> and <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_a}"> are identified as the value of the (fitted) "random walk" diagonal at an integration time of <img src="https://latex.codecogs.com/svg.latex?{%5Ctau=3s}"> (point (2) in the figure below). This can be seen immediately when the Allan standard deviation is derived for a "random walk" process [1].
+
 
 ***
 
@@ -124,13 +116,24 @@ Figure 1: Allan standard deviation of a MEMS gyro with manually identified noise
 
 ***
 
-Some manufacturers provide an Allan standard deviation plot in the datasheet of the device. Otherwise, it needs to be computed from sensor data.
 
 ### Kalibr IMU Noise Parameters in Practice
 
+Some manufacturers provide an Allan standard deviation plot in the datasheet of the device. Otherwise, it needs to be computed from sensor data.
+A useful open source tool for computing IMU parameters using Allan Deviation is [ori-drs/allan_variance_ros](https://github.com/ori-drs/allan_variance_ros) which seems to be actively maintained.
+We recommend using this tool directly on ~15-24 hour dataset recording of the IMU being stationary.
+
+<!--
+- https://github.com/gaowenliang/imu_utils
+- https://github.com/rpng/kalibr_allan
+- https://github.com/AlbertoJaenal/imu_still_calibration
+- https://github.com/Kyle-ak/imu_tk
+- https://github.com/GAVLab/allan_variance
+-->
+
 _It is important_ to note that the IMU measurement error model used here is derived from a sensor which does not undergo motion, and at constant temperature. Hence scale factor errors and bias variation caused by temperature changes, for example, are not accounted for. So clearly, the model is optimistic. Particularly when using low-cost MEMS IMUs with Kalibr, you may have to increase the noise model parameters to "capture" these errors as well. In other words, if you use directly the "sigmas" obtained from static sensor data, Kalibr will tend to trust your IMU measurements too much, and its solution will not be optimal.
 
-From our experience, for lowest-cost sensors, increasing the noise model parameters by a factor of 10 or more may be necessary. If you use Kalibr with such a device, please give us feedback, such that we can develop specific guidelines, device-specific parameter suggestions, or more advanced methods to determine these parameters.
+From our experience, for lowest-cost sensors, increasing the noise model parameters by a factor of 10x or more may be necessary. If you use Kalibr with such a device, please give us feedback, such that we can develop specific guidelines, device-specific parameter suggestions, or more advanced methods to determine these parameters.
 
 ***
 
