@@ -19,7 +19,8 @@ Further an IMU configuration YAML has to be created containing the following sta
 * noise density
 * bias random walk
 
-Please refer to the [YAML formats](yaml-formats) page for the data format.
+Please refer to the [YAML formats](yaml-formats) page for the data format and the [IMU Noise Model](IMU-Noise-Model) page for the theory.
+The simplest way to recover these parameters is to compute an Allan Deviation using the [ori-drs/allan_variance_ros](https://github.com/ori-drs/allan_variance_ros) tool.
 
 ### 2) Collect images
 Create a ROS bag containing the raw image streams either by directly recording from ROS sensor streams or by using the _[bagcreater](bag-format)_ script on a list of image files and a CSV file containing the IMU measurements.
