@@ -8,7 +8,7 @@ The IMU measurement model used in Kalibr contains two types of sensor errors: <i
 
 The same model is independently used to model all three sensor axes. The same model (with different parameters, as we will later see) is also used to model the accelerometer measurement errors (on each axis independently). This model is tractable and often used to model inertial sensors [1], [2].
 
-***
+
 
 ### Additive "White Noise"
 
@@ -36,7 +36,7 @@ _Note_: This assumes that the noise was filtered with an ideal low-pass filter t
 
 How you can determine this parameter for your particular IMU is explained below.
 
-***
+
 
 ### Bias
 
@@ -60,7 +60,6 @@ with
 
 This corresponds to the implementation in Kalibr.
 
-***
 
 ### The Noise Model Parameters in Kalibr
 
@@ -71,6 +70,11 @@ In Kalibr, the sensor errors are modelled for each sensor axis independently. Un
 <img src="https://latex.codecogs.com/svg.latex?{E[%5Cmathbf%7Bn%7D(t_1)%5Cmathbf%7Bn%7D^T(t_2)]=%5Csigma_g^2%5Cmathbf%7BI%7D_%7B3%5Ctimes3%7D%5Cdelta(t_1-t_2)}">.
 
 The bias variations ("random walks") are also modelled independently on each sensor axis. Table 1 summarizes all the parameters, and links them to the entries that you can specify in the [YAML file](yaml-formats). The units of the "sigmas" can also be found in [3].
+
+
+
+
+* * *
 
 Table 1: Summary of the IMU noise model parameters as they can be specified in the [IMU configuration YAML file](yaml-formats) of Kalibr.
 A discussion of these units can be found [in this thread](https://github.com/ethz-asl/kalibr/issues/354#issuecomment-979934812) for those interested.
@@ -83,7 +87,8 @@ Gyroscope "random walk" | `gyroscope_random_walk` | <img src="https://latex.code
 Accelerometer "random walk" | `accelerometer_random_walk` | <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_a}"> | <img src="https://latex.codecogs.com/svg.latex?{%5Cfrac%7Bm%7D%7Bs^3%7D%5Cfrac%7B1%7D%7B%5Csqrt%7BHz%7D%7D}">
 IMU sampling rate | `update_rate` | <img src="https://latex.codecogs.com/svg.latex?{%5Cfrac%7B1%7D%7B%5CDelta%20t%7D}"> | <img src="https://latex.codecogs.com/svg.latex?{Hz}">
 
-***
+
+
 
 ## How to Obtain the Parameters for your IMU
 
@@ -91,13 +96,12 @@ This section describes how you can obtain the Kalibr IMU noise model parameters 
 
 ### From the Datasheet of the IMU
 
-**White Noise Terms** The parameters for the "white noise" processes (<img src="https://latex.codecogs.com/svg.latex?{%5Csigma_g}">, <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_a}">) are often specified in the datasheet of the sensor manufacturer. A bit misleading, they are commonly denoted as **angular random walk** in case of the gyro, and **velocity random walk** for the accel. The name comes from the fact that if this white noise on rate or acceleration is integrated (in the navigation equations), it becomes a "random walk" on the angle or the velocity.
+**White Noise Terms:** The parameters for the "white noise" processes (<img src="https://latex.codecogs.com/svg.latex?{%5Csigma_g}">, <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_a}">) are often specified in the datasheet of the sensor manufacturer. A bit misleading, they are commonly denoted as **angular random walk** in case of the gyro, and **velocity random walk** for the accel. The name comes from the fact that if this white noise on rate or acceleration is integrated (in the navigation equations), it becomes a "random walk" on the angle or the velocity.
 
 Other manufacturers specify it directly as **rate noise density**, **acceleration noise density**, or simply **noise density**. The name comes from the fact that <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_g^2}"> corresponds to the power spectral _density_ of <img src="https://latex.codecogs.com/svg.latex?{n}">. Using the discrete-time implementation outlined above, you can check if you interpreted the values in the datasheet correctly.
 
-***
 
-**Bias Terms** In contrast to the "white noise sigmas", <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_g}"> and <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_a}"> are rarely directly specified in the datasheet. The reason is that in practice, the bias does not truly behave like a "random walk" for longer integration times. Often, the so-called **in-run bias (in)stability** is specified instead. This sensor parameter indicates (approximately) the accuracy with which the bias can be determined (if a random process is the sum of "white noise" and a "random walk" bias, the bias can not be estimated with arbitrarily low uncertainty at any point in time). In combination with the strength of the "white noise", however, one can often use the in-run bias stability (the lowest point in the Allan standard deviation, see below) to determine reasonable values for <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_g}"> and <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_a}"> (assuming that the noise is dominated by "white noise" and a "random walk").
+**Bias Terms:** In contrast to the "white noise sigmas", <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_g}"> and <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_a}"> are rarely directly specified in the datasheet. The reason is that in practice, the bias does not truly behave like a "random walk" for longer integration times. Often, the so-called **in-run bias (in)stability** is specified instead. This sensor parameter indicates (approximately) the accuracy with which the bias can be determined (if a random process is the sum of "white noise" and a "random walk" bias, the bias can not be estimated with arbitrarily low uncertainty at any point in time). In combination with the strength of the "white noise", however, one can often use the in-run bias stability (the lowest point in the Allan standard deviation, see below) to determine reasonable values for <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_g}"> and <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_a}"> (assuming that the noise is dominated by "white noise" and a "random walk").
 
 ### From the Allan standard deviation (AD)
 
@@ -108,16 +112,19 @@ While many (parametric and non-parametric) methods have been proposed to (automa
 <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_g}"> and <img src="https://latex.codecogs.com/svg.latex?{%5Csigma_b_a}"> are identified as the value of the (fitted) "random walk" diagonal at an integration time of <img src="https://latex.codecogs.com/svg.latex?{%5Ctau=3s}"> (point (2) in the figure below). This can be seen immediately when the Allan standard deviation is derived for a "random walk" process [1].
 
 
-***
+
+
+* * *
 
 Figure 1: Allan standard deviation of a MEMS gyro with manually identified noise processes.
 
 <img src="https://cloud.githubusercontent.com/assets/1916839/3589506/8f57d0ee-0c4e-11e4-9ab4-33821c040490.png" width="85%" align="middle"/>
 
-***
 
 
-### Kalibr IMU Noise Parameters in Practice
+
+
+## Kalibr IMU Noise Parameters in Practice
 
 Some manufacturers provide an Allan standard deviation plot in the datasheet of the device. Otherwise, it needs to be computed from sensor data.
 A useful open source tool for computing IMU parameters using Allan Deviation is [ori-drs/allan_variance_ros](https://github.com/ori-drs/allan_variance_ros) which seems to be actively maintained.
