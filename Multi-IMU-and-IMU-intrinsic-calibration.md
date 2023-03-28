@@ -36,7 +36,7 @@ The calibration can be run using:
 kalibr_calibrate_imu_camera --bag [filename.bag] --cam [camchain.yaml] --imu [imu0.yaml ... imuN.yaml] --imu-models [MODEL0 ... MODELN] --target [target.yaml]
 ```
 
-Example command of sample bag file ([download it here](../downloads)):
+Example command of sample bag file ([download it here](downloads)):
 ```
 rosrun kalibr kalibr_calibrate_imu_camera \
 	--target april_6x6_80x80cm.yaml \
