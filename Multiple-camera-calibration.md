@@ -44,7 +44,7 @@ More information about options is available using the help argument:
 kalibr_calibrate_cameras --h
 ```
 
-Example command of sample bag file ([download it here](../downloads)):
+Example command of sample bag file ([download it here](downloads)):
 ```
 rosrun kalibr kalibr_calibrate_cameras \
  	--target april_6x6.yaml \
