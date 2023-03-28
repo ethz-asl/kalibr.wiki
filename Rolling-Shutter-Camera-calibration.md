@@ -31,7 +31,7 @@ rosrun kalibr kalibr_calibrate_rs_cameras
 ```
 
 
-Example command of sample bag file ([download it here](../downloads)):
+Example command of sample bag file ([download it here](downloads)):
 ```
 rosrun kalibr kalibr_calibrate_rs_cameras \
 	--model pinhole-radtan-rs \
