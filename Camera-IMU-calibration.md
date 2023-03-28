@@ -12,7 +12,7 @@ A video tutorial for the IMU-camera calibration can be found here:
 ## How to use it
 
 ### 1) Requirements
-The intrinsic parameters of the IMU (e.g. scales, axis misalignment, nonlinearities,...) need to be calibrated beforehand and and its correction applied to the raw measurements.
+The intrinsic parameters of the IMU (e.g. scales, axis misalignment, nonlinearities,...) need to be calibrated beforehand and its correction applied to the raw measurements. If not, one should use an IMU model which calibrates these values.
 
 Further an IMU configuration YAML has to be created containing the following statistical properties for the accelerometers and gyroscopes:
 
@@ -35,6 +35,7 @@ Good results have been obtained by using a camera rate of 20 Hz and an IMU rate 
 * keep the motion blur low:
     * low shutter times
     * good illumination 
+* ensure low jitter timestamps in same clock
 
 **WARNING:**
 If you are using a calibration target with symmetries (checkerboard, circlegrid), movements which could lead to flips in the target pose estimates have to be avoided. The use of an [Aprilgrid](calibration-targets) is recommended to avoid this problem entirely.
