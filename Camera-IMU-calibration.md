@@ -80,6 +80,13 @@ The calibration will produce the following output files:
 * **camchain-imucam-%BAGNAME%.yaml**: Results in YAML format. This file is based on the input _camchain.yaml_ with added transformations (and optionally time shifts) for all cameras with respect to the IMU. Please check the format on the [YAML formats](yaml-formats) page.
 
 
+One should make sure to inspect the IMU timestamp DTs. One example of [bad IMU timestamps](https://github.com/ethz-asl/kalibr/pull/582) where a burst of IMU are send at a rate of 1ms with gaps of 6ms between (caused by sending messages in buffers and directly republishing them).
+
+<img src="https://github.com/ethz-asl/kalibr/assets/2222562/35d0bc93-5a98-455b-902c-461288a17bda"  width="40%" />
+
+If you have this, than likely your hardware is messed up and you will run into calibration problems. You will need to rectify the timestamp problems.
+
+
 ## References
 Please cite the appropriate papers when using this toolbox or parts of it in an academic publication.
 
