@@ -26,7 +26,7 @@ Formats<br>
 Tutorials<br>
 ---
 [Example: Calibrating a VI-Sensor](calibrating-the-vi-sensor)<br>
-[Example: Calibrating-Intel-RealSense-Cameras](Calibrating-Intel-RealSense-Cameras)<br>
+[Example: Calibrating RealSense Cameras](Calibrating-Intel-RealSense-Cameras)<br>
 
 
 Experimental
