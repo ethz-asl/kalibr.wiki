@@ -4,7 +4,7 @@
 
 This video walks through the process of performing visual-inertial sensor calibration. This calibration is crucial for downstream applications which try to fuse the two sources of information. The video was recorded in a single session from start to finish, so please use the chapters to skip to the sections which are of interest. The sensor used is the Intel Realsense D455 color camera and internal IMU. The key software used is Kalibr and allan_variance_ros.
 
-[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/BtzmsuJemgI/0.jpg)](https://www.youtube.com/watch?v=BtzmsuJemgI)
+[![Youtube Video](https://img.youtube.com/vi/BtzmsuJemgI/0.jpg)](https://www.youtube.com/watch?v=BtzmsuJemgI)
 
 
 Key software we are going to use:
@@ -55,9 +55,9 @@ Example of [bad IMU timestamps](https://github.com/ethz-asl/kalibr/pull/582) whe
 
 # Intel RealSense T265 -- Live OpenVINS State Estimation Demo
 
-In this video takes from having a sensor, to collecting data, performing calibration, and finally processing that data live with OpenVINS to recover a 6dof pose estimate. First we create a launch file for the Intel Realsense T265 sensor, after which we perform calibration. Finally we use the calibration to process data with OpenVINS and demo the recovered trajectory.
+In this video takes from having a sensor, to collecting data, performing calibration, and finally processing that data live with [OpenVINS](https://docs.openvins.com/) to recover a 6dof pose estimate. First we create a launch file for the Intel Realsense T265 sensor, after which we perform calibration. Finally we use the calibration to process data with [OpenVINS](https://docs.openvins.com/) and demo the recovered trajectory.
 
-[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/rBT5O5TEOV4/0.jpg)](https://www.youtube.com/watch?v=rBT5O5TEOV4)
+[![Youtube Video](https://img.youtube.com/vi/rBT5O5TEOV4/0.jpg)](https://www.youtube.com/watch?v=rBT5O5TEOV4)
 
 
 Key software needed to have built in your ROS workspace
