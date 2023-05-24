@@ -23,7 +23,7 @@ A video tutorial for the IMU-camera calibration can be found here:
 (Credits: @indigomega)
 
 ## Tutorial: Start-to-end Guide and Discussion
-An informal guide of static, IMU noise, and dynamic calibration and discussion of results.
+An informal recording of performing static, IMU noise, and dynamic calibration and a discussion of results.
 Full details can be found on the [Calibrating Intel RealSense Cameras](Calibrating-Intel-RealSense-Cameras) page.
 
 [![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/BtzmsuJemgI/0.jpg)](https://www.youtube.com/watch?v=BtzmsuJemgI)
