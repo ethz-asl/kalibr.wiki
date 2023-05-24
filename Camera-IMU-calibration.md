@@ -82,7 +82,7 @@ The calibration will produce the following output files:
 
 One should make sure to inspect the IMU timestamp DTs. One example of [bad IMU timestamps](https://github.com/ethz-asl/kalibr/pull/582) where a burst of IMU are send at a rate of 1ms with gaps of 6ms between (caused by sending messages in buffers and directly republishing them).
 
-<img src="https://github.com/ethz-asl/kalibr/assets/2222562/35d0bc93-5a98-455b-902c-461288a17bda"  width="40%" />
+<img src="https://github.com/ethz-asl/kalibr/assets/2222562/35d0bc93-5a98-455b-902c-461288a17bda"  width="70%" />
 
 If you have this, than likely your hardware is messed up and you will run into calibration problems. You will need to rectify the timestamp problems.
 
