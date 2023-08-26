@@ -27,3 +27,5 @@ Kalibr provides a [script](calibration-targets) to generate custom targets.
 |:-:|:--|
 | [ADIS 16448](https://drive.google.com/file/d/1z3GvVpzsbu8qnwTpC_YxWTCVD3snUzJX/view?usp=sharing) | IMU configuration for the  Analog Devices ADIS16448 IMU |
 
+How to recover IMU noise parameters is covered by the [inertial noise model](IMU-Noise-Model) page.
+
